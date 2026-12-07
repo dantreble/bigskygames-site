@@ -1,33 +1,36 @@
 /* Big Sky Creative - bigskygames.com.au
-   Palette sampled from the studio logo, then adjusted so body text clears WCAG AA.
-   Contrast: teal-deep on cream 8.41:1 (AAA), teal-deep on peach 6.12:1 (AA).
-   The logo's own teal on its own peach is only 4.22:1, so it is reserved for
-   large display type where the 3:1 threshold applies. */
+   Galaxy palette sampled from the logo render: navy at the top through indigo and
+   violet to plum. Text sits on --panel, so contrast holds over the brightest sky. */
 
 :root {
-  --cream:     #FDF6EC;
-  --peach:     #F5CEA5;
-  --teal:      #2A6A6C;
-  --teal-deep: #1F5052;
-  --sky:       #6AC3D1;
-  --sun:       #E6CC13;
-  --ember:     #EE963F;
-  --rose:      #E87A9F;
+  --night:   #05062A;
+  --indigo:  #1B1A52;
+  --violet:  #4B2F86;
+  --plum:    #6A3A7C;
+  --star:    #FFFFFF;
+  --mist:    #D9D4F7;
+  --orchid:  #F2C9FF;
+  --panel:   rgb(5 6 42 / 0.62);
+  --line:    rgb(255 255 255 / 0.14);
 
-  --measure: 62ch;
+  --measure: 46rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, sans-serif;
+  --display: "Poiret One", var(--font);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--night);
+  color-scheme: dark;
+}
 
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--teal-deep);
+  color: var(--star);
   font-family: var(--font);
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
   line-height: 1.65;
@@ -36,11 +39,11 @@ body {
 
 img, svg { max-width: 100%; }
 
-a { color: var(--teal); }
-a:hover { color: var(--teal-deep); }
+a { color: var(--orchid); text-underline-offset: 0.18em; }
+a:hover { color: var(--star); }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--orchid);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -54,72 +57,113 @@ a:hover { color: var(--teal-deep); }
   top: 0.5rem;
   z-index: 10;
   padding: 0.5rem 0.9rem;
-  background: var(--cream);
+  background: var(--night);
+  color: var(--star);
   border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- sky */
+
+/* galaxy.js paints this canvas with WebGL; the gradient and stars below are
+   what shows without it */
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 23px 41px, #fff 50%, transparent 52%) 0 0 / 97px 89px,
+    radial-gradient(1px 1px at 61px 13px, rgb(255 255 255 / 0.7) 50%, transparent 52%) 0 0 / 131px 113px,
+    radial-gradient(1px 1px at 5px 102px, rgb(255 255 255 / 0.6) 50%, transparent 52%) 0 0 / 163px 151px,
+    radial-gradient(1px 1px at 140px 30px, rgb(230 220 255 / 0.8) 50%, transparent 52%) 0 0 / 179px 127px,
+    radial-gradient(1.5px 1.5px at 37px 77px, #fff 50%, transparent 52%) 0 0 / 223px 197px,
+    radial-gradient(1.5px 1.5px at 190px 160px, rgb(255 255 255 / 0.9) 50%, transparent 52%) 0 0 / 293px 241px,
+    radial-gradient(2px 2px at 90px 210px, #fff 50%, transparent 52%) 0 0 / 389px 331px,
+    radial-gradient(ellipse 22% 70% at 50% 100%, rgb(138 91 176 / 0.45), transparent 70%),
+    linear-gradient(to bottom, #04052A 0%, #0A0F34 28%, #16183F 50%, #2A2156 72%, #3C2A62 86%, #5A3370 100%);
 }
 
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  background: var(--peach);
-  padding: clamp(2.5rem, 8vw, 5rem) var(--gutter) clamp(2rem, 6vw, 3.5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 10vh, 6rem) var(--gutter);
   text-align: center;
 }
 
-.hero-logo {
+.brand {
+  margin: 0;
+  width: min(560px, 82vw);
+  color: var(--star);
+  line-height: 0;
+}
+
+.brand-logo {
   display: block;
-  width: min(420px, 78vw);
+  width: 100%;
   height: auto;
-  margin: 0 auto;
+  filter: drop-shadow(0 0 18px rgb(5 6 42 / 0.6));
 }
 
 .hero-tagline {
-  margin: clamp(1.25rem, 4vw, 2rem) auto 0;
-  max-width: 38ch;
-  font-size: clamp(1.05rem, 1rem + 0.6vw, 1.4rem);
-  line-height: 1.45;
-  color: var(--teal-deep);
+  margin: clamp(1.75rem, 5vh, 3rem) auto 0;
+  max-width: 30ch;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.05rem + 1.2vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 0.02em currentColor;
+  color: var(--mist);
+  text-shadow: 0 0 12px var(--night);
   text-wrap: balance;
-}
-
-/* thin rainbow rule, decorative only - never used to carry meaning,
-   the three hues are too close in luminance */
-.rainbow {
-  height: 6px;
-  margin: 0;
-  border: 0;
-  background: linear-gradient(
-    to right,
-    var(--sky)   0 25%,
-    var(--sun)   25% 50%,
-    var(--ember) 50% 75%,
-    var(--rose)  75% 100%
-  );
 }
 
 /* ---------------------------------------------------------------- sections */
 
+main {
+  padding: 0 var(--gutter) clamp(2rem, 6vw, 4rem);
+}
+
 .section {
   max-width: var(--measure);
-  margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 4.5rem) var(--gutter);
+  margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.75rem, 5vw, 3rem);
 }
 
 .section-wide {
   max-width: 68rem;
 }
 
-h1, h2 {
-  margin: 0 0 1rem;
-  color: var(--teal);
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  line-height: 1.2;
-  letter-spacing: 0.01em;
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
 }
 
-h2 { margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
+h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.025em currentColor;
+}
 
-.section p { margin: 0 0 1.1em; }
+.section-wide h2 { text-align: center; margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
+
+.section p { margin: 0 0 1.1em; color: var(--star); }
 .section p:last-child { margin-bottom: 0; }
 
 /* ---------------------------------------------------------------- team */
@@ -149,20 +193,21 @@ h2 { margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 6%;
-  background: var(--peach);
+  background: var(--indigo);
 }
 
 .member-name {
   margin: 0.85rem 0 0;
-  color: var(--teal);
+  color: var(--star);
   font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 .member-link {
   display: inline-flex;
   margin-top: 0.45rem;
-  color: var(--teal);
+  color: var(--mist);
   transition: color 0.15s ease;
 }
 
@@ -172,27 +217,29 @@ h2 { margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
   display: block;
 }
 
-.member-link:hover { color: var(--teal-deep); }
+.member-link:hover { color: var(--orchid); }
 
 /* ---------------------------------------------------------------- footer */
 
 .footer {
-  background: var(--peach);
   padding: clamp(2rem, 6vw, 3rem) var(--gutter);
   text-align: center;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
 }
 
 .footer p { margin: 0 0 0.4rem; }
 .footer p:last-child { margin-bottom: 0; }
 
 .footer a {
-  color: var(--teal-deep);
+  color: var(--star);
   font-weight: 600;
 }
+.footer a:hover { color: var(--orchid); }
 
 .fine {
   font-size: 0.85rem;
-  color: var(--teal-deep);
+  color: var(--mist);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="silTitle">
 <title id="silTitle">Portrait</title>
-<rect width="400" height="400" rx="22" fill="#F5CEA5"/>
-<circle cx="200" cy="170" r="66" fill="#2A6A6C"/>
-<path d="M88 400V342a112 112 0 0 1 224 0v58Z" fill="#2A6A6C"/>
+<defs>
+  <linearGradient id="silSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1B1A52"/>
+    <stop offset="1" stop-color="#4B2F86"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="400" rx="22" fill="url(#silSky)"/>
+<circle cx="200" cy="170" r="66" fill="#B9AEE8"/>
+<path d="M88 400V342a112 112 0 0 1 224 0v58Z" fill="#B9AEE8"/>
 </svg>
