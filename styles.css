@@ -166,6 +166,23 @@ h2 {
 .section p { margin: 0 0 1.1em; color: var(--star); }
 .section p:last-child { margin-bottom: 0; }
 
+.button {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--orchid);
+  border-radius: 999px;
+  color: var(--orchid);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--orchid);
+  color: var(--night);
+}
+
 /* ---------------------------------------------------------------- team */
 
 .team {
